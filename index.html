@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fachadas de cristal, cimientos de arena — Estudio Bíblico</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg: #f5f1eb;
+      --card: #ffffff;
+      --muted: #5d5047;
+      --accent: #8b5a2b;
+      --accent-2: #b87c4a;
+      --accent-light: #faf0e6;
+      --maxw: 1200px;
+      --shadow: 0 10px 30px rgba(30, 41, 51, 0.12);
+      --shadow-light: 0 6px 20px rgba(30, 41, 51, 0.06);
+      --border-radius: 12px;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: Montserrat, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, var(--bg), #ede5db);
+      color: #2b2a27;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    
+    .container {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .church-header {
+      text-align: center;
+      padding: 25px 0;
+      border-bottom: 1px solid rgba(139, 90, 43, 0.2);
+      margin-bottom: 30px;
+      position: relative;
+    }
+    
+    .church-name {
+      font-family: Merriweather, serif;
+      font-size: 28px;
+      color: var(--accent);
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+    
+    .church-motto {
+      font-size: 16px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    
+    .header-icon {
+      position: absolute;
+      top: 25px;
+      right: 20px;
+      color: var(--accent);
+      font-size: 24px;
+    }
+    
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 30px;
+      align-items: center;
+      background: linear-gradient(135deg, rgba(139, 90, 43, 0.05) 0%, rgba(139, 90, 43, 0.01) 100%);
+      border-radius: var(--border-radius);
+      padding: 35px;
+      margin-bottom: 40px;
+      box-shadow: var(--shadow-light);
+      border: 1px solid rgba(139, 90, 43, 0.1);
+    }
+    
+    @media (min-width: 768px) {
+      .hero {
+        grid-template-columns: 1.2fr 1fr;
+      }
+    }
+    
+    .hero-content h1 {
+      font-family: Merriweather, serif;
+      font-size: 38px;
+      color: #4a3729;
+      margin-bottom: 15px;
+      line-height: 1.2;
+    }
+    
+    .eyebrow {
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      font-size: 13px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      display: inline-block;
+      padding: 5px 12px;
+      background-color: var(--accent-light);
+      border-radius: 20px;
+    }
+    
+    .lead {
+      color: var(--muted);
+      font-size: 18px;
+      margin-bottom: 25px;
+      line-height: 1.7;
+    }
+    
+    .hero-image {
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      position: relative;
+      height: 100%;
+      min-height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .hero-image-placeholder {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, var(--accent), var(--accent-2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      flex-direction: column;
+      padding: 30px;
+      text-align: center;
+    }
+    
+    .placeholder-icon {
+      font-size: 60px;
+      margin-bottom: 20px;
+    }
+    
+    .magazine-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    
+    @media (min-width: 992px) {
+      .magazine-layout {
+        grid-template-columns: 2fr 1fr;
+      }
+    }
+    
+    .card {
+      background: var(--card);
+      border-radius: var(--border-radius);
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: var(--shadow-light);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border-left: 4px solid transparent;
+    }
+    
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(30, 41, 51, 0.1);
+      border-left-color: var(--accent);
+    }
+    
+    .evidence-card {
+      border-left-color: var(--accent);
+    }
+    
+    .card-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 25px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(139, 90, 43, 0.15);
+    }
+    
+    .card-number {
+      background: var(--accent);
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      margin-right: 18px;
+      font-size: 18px;
+      box-shadow: 0 4px 8px rgba(139, 90, 43, 0.2);
+    }
+    
+    .card-title {
+      font-family: Merriweather, serif;
+      font-size: 26px;
+      color: #4a3729;
+      margin: 0;
+    }
+    
+    .card-subtitle {
+      font-family: Merriweather, serif;
+      font-size: 22px;
+      color: var(--accent);
+      margin: 20px 0 15px;
+      padding-left: 10px;
+      border-left: 3px solid var(--accent);
+    }
+    
+    .card-content {
+      color: var(--muted);
+    }
+    
+    .card-content ul, .card-content ol {
+      padding-left: 25px;
+      margin-bottom: 20px;
+    }
+    
+    .card-content li {
+      margin-bottom: 10px;
+      line-height: 1.6;
+    }
+    
+    .two-columns {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 25px;
+      margin: 25px 0;
+    }
+    
+    @media (min-width: 768px) {
+      .two-columns {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    
+    .quote {
+      border-left: 4px solid var(--accent);
+      padding: 20px 25px;
+      margin: 25px 0;
+      background: linear-gradient(180deg, #fff 0%, rgba(184, 124, 74, 0.05) 100%);
+      border-radius: 0 8px 8px 0;
+      font-style: italic;
+    }
+    
+    .quote-text {
+      font-family: Merriweather, serif;
+      font-size: 22px;
+      color: var(--accent);
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+    
+    .quote-reference {
+      text-align: right;
+      font-size: 15px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    
+    .interactive-element {
+      background: linear-gradient(135deg, #fcf6ef, #f8ede2);
+      border-radius: 10px;
+      padding: 20px;
+      margin: 25px 0;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(139, 90, 43, 0.2);
+    }
+    
+    .interactive-element:hover {
+      background: linear-gradient(135deg, #f8ede2, #f2e1d0);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(139, 90, 43, 0.1);
+    }
+    
+    .interactive-title {
+      font-family: Merriweather, serif;
+      font-size: 18px;
+      color: var(--accent);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+    
+    .sidebar-card {
+      background: var(--card);
+      border-radius: var(--border-radius);
+      padding: 25px;
+      margin-bottom: 30px;
+      box-shadow: var(--shadow-light);
+    }
+    
+    .sidebar-title {
+      font-family: Merriweather, serif;
+      font-size: 22px;
+      color: #4a3729;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid rgba(139, 90, 43, 0.1);
+    }
+    
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 15px;
+    }
+    
+    .tag {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: white;
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 3px 6px rgba(139, 90, 43, 0.2);
+    }
+    
+    .footer {
+      text-align: center;
+      padding: 40px 0;
+      margin-top: 50px;
+      color: var(--muted);
+      font-size: 15px;
+      border-top: 1px solid rgba(139, 90, 43, 0.1);
+    }
+    
+    .stats-box {
+      display: flex;
+      justify-content: space-around;
+      text-align: center;
+      margin: 30px 0;
+    }
+    
+    .stat-item {
+      padding: 20px;
+    }
+    
+    .stat-number {
+      font-family: Merriweather, serif;
+      font-size: 36px;
+      color: var(--accent);
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+    
+    .stat-label {
+      color: var(--muted);
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    @media (max-width: 767px) {
+      .container {
+        padding: 15px;
+      }
+      .hero {
+        padding: 25px 20px;
+      }
+      .hero-content h1 {
+        font-size: 30px;
+      }
+      .card {
+        padding: 25px 20px;
+      }
+      .card-title {
+        font-size: 22px;
+      }
+      .header-icon {
+        display: none;
+      }
+      .stats-box {
+        flex-direction: column;
+        gap: 20px;
+      }
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .fade-in {
+      animation: fadeIn 0.6s ease forwards;
+    }
+    
+    .delay-1 { animation-delay: 0.1s; opacity: 0; }
+    .delay-2 { animation-delay: 0.2s; opacity: 0; }
+    .delay-3 { animation-delay: 0.3s; opacity: 0; }
+    .delay-4 { animation-delay: 0.4s; opacity: 0; }
+    .delay-5 { animation-delay: 0.5s; opacity: 0; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header class="church-header">
+    <div class="church-name">Iglesia Bautista de Sola</div>
+    <div class="church-motto">Solo Cristo Salva</div>
+    <div class="header-icon"><i class="fas fa-church"></i></div>
+  </header>
+  
+  <section class="hero fade-in">
+    <div class="hero-content">
+      <div class="eyebrow">Estudio Bíblico — Clase</div>
+      <h1>Fachadas de cristal, cimientos de arena</h1>
+      <p class="lead">La obediencia a Jesucristo es el único cimiento que resiste el juicio de Dios. No basta con oír: solo los que ponen en práctica las palabras del Señor demuestran haber edificado sobre la roca.</p>
+      <div class="interactive-element" onclick="scrollToSection('introduccion')">
+        <div class="interactive-title">Comenzar estudio</div>
+        <p>Mateo 7:24-27 — Dos constructores, dos cimientos, dos destinos eternos</p>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="hero-image-placeholder">
+        <div class="placeholder-icon"><i class="fas fa-house-crack"></i></div>
+        <h3 style="color: white; margin-bottom: 10px;">Mateo 7:24-27</h3>
+        <p style="color: rgba(255,255,255,0.9);">"Cayó la lluvia, crecieron los ríos, soplaron los vientos... y la casa se derrumbó"</p>
+      </div>
+    </div>
+  </section>
+  
+  <div class="stats-box fade-in delay-1">
+    <div class="stat-item"><div class="stat-number">2</div><div class="stat-label">Constructores</div></div>
+    <div class="stat-item"><div class="stat-number">2</div><div class="stat-label">Cimientos</div></div>
+    <div class="stat-item"><div class="stat-number">1</div><div class="stat-label">Tormenta</div></div>
+    <div class="stat-item"><div class="stat-number">Roca</div><div class="stat-label">Cristo</div></div>
+  </div>
+  
+  <div class="magazine-layout">
+    <main class="main-content">
+      <section class="card fade-in delay-2" id="introduccion">
+        <div class="card-header"><div class="card-number">1</div><h2 class="card-title">Introducción: La fachada y el cimiento</h2></div>
+        <div class="card-content">
+          <p>Vivimos en un mundo obsesionado con las fachadas. Todo es imagen, apariencia, "qué dirán". Las redes sociales nos enseñaron a sonreír cuando por dentro lloramos, a publicar versículos cuando por dentro dudamos, a levantar la mano en el culto cuando por dentro levantamos bandera blanca. La iglesia no ha escapado a esta moda. Hemos aprendido a construir fachadas de cristal. El cristal es bonito, deja pasar la luz, la gente mira tu vida y dice: "¡Qué bonito! ¡Qué transparente!". Pero el cristal tiene un problema: se rompe. Una sola tormenta, un golpe, una crisis, y todo ese cristal se hace añicos. Y cuando el cristal se rompe, queda al descubierto lo que siempre estuvo debajo: el cimiento.</p>
+          <div class="quote"><div class="quote-text">"Por tanto, todo el que me oye estas palabras y las pone en práctica es como un hombre prudente que construyó su casa sobre la roca... pero todo el que me oye estas palabras y no las pone en práctica es como un hombre insensato que construyó su casa sobre la arena."</div><div class="quote-reference">Mateo 7:24-27 (NVI)</div></div>
+          <p>Jesús no da una sugerencia. Dicta sentencia. Llegará un día cuando la tormenta de Dios golpee nuestras vidas. No importará lo bonita que era la fachada. Solo importará: ¿sobre qué construiste? Proposición: No basta con oír las palabras de Jesús; solo aquellos que las ponen en práctica demuestran haber edificado sobre la roca cuando llegue la tormenta.</p>
+        </div>
+      </section>
+      
+      <section class="card evidence-card fade-in delay-2">
+        <div class="card-header"><div class="card-number">2</div><h2 class="card-title">El que construyó sobre la roca: obediencia que no se ve</h2></div>
+        <div class="card-content">
+          <p>"Por tanto, todo el que me oye estas palabras y las pone en práctica es como un hombre prudente que construyó su casa sobre la roca." (Mateo 7:24). El "por tanto" conecta todo el Sermón del Monte: amor a enemigos, oración secreta, tesoro en el cielo, no juzgar. El que oye —participio presente activo, no es oír pasivo— y <strong>las pone en práctica</strong>. En griego, <em>poieō</em>: hacer, ejecutar, llevar a cabo. No es sentir, asentir o aplaudir. Es hacer. El mismo verbo aparece en Mateo 7:21: "No todo el que me dice: Señor, Señor, entrará en el reino, sino el que hace la voluntad de mi Padre". La fe que no se traduce en obediencia no es fe, es religión. Y la religión no salva.</p>
+          <div class="two-columns">
+            <div><strong>Construir sobre la roca es obedecer la Palabra.</strong> En los versículos previos, muchos dirán: "Señor, profetizamos, echamos demonios, hicimos milagros". Pero Jesús les llama hacedores de maldad. No hicieron la voluntad del Padre, que es obedecer las palabras de Cristo. No es cuestión de grandes experiencias sino de grandes transformaciones.</div>
+            <div><strong>La roca: πέτρα (petra).</strong> No es una piedrita, es la formación rocosa, el lecho calizo. En Israel, los wadis se llenan de agua. Un constructor flojo construía sobre arena suave; el prudente cavaba hasta llegar a la roca. Lucas 6:48 dice: "cavó profundo". La única forma de llegar a la roca es quitando la arena.</div>
+          </div>
+          <p>La arena es todo aquello que no es Cristo y su palabra: justicias propias, religiosidad vacía, tradiciones humanas, "yo creo en Dios" sin compromiso, venir los domingos y vivir como el mundo el resto de la semana. Construir sobre la roca lleva más trabajo y sacrificio. Es más fácil inventar un cristianismo falso que vivir el verdadero. El fundamento firme remueve cualquier fundamento anterior. Los que escuchaban eran judíos, amaban la ley, pero Jesús les confrontaba. Debían decidir: rechazar sus enseñanzas o someterse a Él. La obediencia comienza por saber quién es Jesús y valorar su Palabra.</p>
+          <div class="interactive-element" onclick="toggleContent('familia-roca')">
+            <div class="interactive-title">¿Sobre qué está construida su familia?</div>
+            <p>Jesús dice que el prudente construyó <strong>su casa</strong> sobre la roca. No la del vecino. La suya.</p>
+            <div id="familia-roca" style="display: none; margin-top: 15px; background: rgba(139,90,43,0.05); padding: 15px; border-radius: 8px;">
+              <p>Si nuestra sociedad dice que la mujer puede gobernar su casa, la sociedad no es la norma. Si el código de familias dice que cada uno puede ser lo que quiera, sostenemos en alto la Palabra que declara: varón y hembra los creó Dios. Estamos llenos de patrones corruptos, hombres abusadores o flojos, mujeres dominantes, hijos rebeldes, inmoralidad sin precedentes. En medio de todo, levante bien en alto la palabra de Dios. Ella es la única roca firme para el matrimonio y la crianza.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <section class="card evidence-card fade-in delay-3">
+        <div class="card-header"><div class="card-number">3</div><h2 class="card-title">El que construyó sobre arena: religiosidad que se ve</h2></div>
+        <div class="card-content">
+          <p>"Pero todo el que me oye estas palabras y no las pone en práctica es como un hombre insensato que construyó su casa sobre la arena." (Mateo 7:26). La negación μὴ (me) indica elección deliberada. Este hombre también oyó. No es ateo, no es pagano. Viene a la sinagoga, escucha sermones, dice amén, canta salmos, tal vez enseña. Pero no hace. No le faltó información, le faltó la decisión de obedecer. Escuchar sin obedecer es inútil. Implícitamente, escogió su propio fundamento antes que el de Cristo.</p>
+          <p>No hacer la voluntad de Dios muchas veces implica hacer lo que está en contra. No decidir es una decisión. Ser pasivo ante su Palabra es un acto activo de rechazo a su señorío. Obedecer trae consigo renuncia al ego, al yo, para confiar solo en Él. La arena (ἄμμος) representa todo lo inestable, lo que parece seguro pero no lo es. Por fuera es la misma casa, quizás más bonita, pero no diseñada para tormentas.</p>
+          <div class="quote"><div class="quote-text">"¡Hipócritas! Bien profetizó Isaías de ustedes: 'Este pueblo me honra con los labios, pero su corazón está lejos de mí'"</div><div class="quote-reference">Mateo 15:7-8 (fariseos)</div></div>
+          <p>La iglesia está llena de personas insensatas: han escuchado cientos de sermones, tienen la Biblia en la mesa de noche, conocen el evangelio de memoria, pero en la vida diaria actúan como si Dios no existiera. Deciden no perdonar, no pedir perdón, seguir viendo lo que no deben, hablar como el mundo, criar sin disciplina, descuidar el matrimonio. Construyen una fachada hermosa de cristal, pero está sobre arena.</p>
+          <p><strong>La tormenta</strong> (versículo 27): "Cayó la lluvia, crecieron los ríos, soplaron los vientos y dieron contra aquella casa, y esta se derrumbó. ¡Y quedó en completa ruina!" La misma tormenta que cayó sobre el prudente cae sobre el insensato. Jesús no promete que los obedientes no sufren. La tormenta va a venir y revelará el cimiento. La palabra para ruina es πτώσις (ptosis): colapso catastrófico, sin posibilidad de reparación. Jesús añade μεγάλη (megale): enorme, terrible destrucción.</p>
+          <div class="interactive-element" onclick="toggleContent('familia-arena')">
+            <div class="interactive-title">¿Qué tipo de casa familiar está construyendo?</div>
+            <p>He visto familias que parecen fuertes, van a la iglesia juntos, cantan himnos, pero cuando llegó el despido, la enfermedad, el hijo rebelde, se derrumbaron.</p>
+            <div id="familia-arena" style="display: none; margin-top: 15px; background: rgba(139,90,43,0.05); padding: 15px; border-radius: 8px;">
+              <p>Si usted no ama a su esposa como Cristo amó a la iglesia, si no respeta a su esposo, si no honra a sus padres, todo eso se derrumbará. La tormenta no avisa. No llama para decir "voy a llegar en tres días". Si Dios es parte de tu vida cada día, estarás seguro a cualquier hora. La única pregunta es: ¿su casa está sobre la Roca o sobre la arena?</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <section class="card fade-in delay-4">
+        <div class="card-header"><div class="card-number">4</div><h2 class="card-title">Pero la Roca ha sido golpeada por nosotros: gracia detrás del juicio</h2></div>
+        <div class="card-content">
+          <p>La Roca, en las Escrituras, es Cristo. Pablo lo dice en 1 Corintios 10:4: "Y la Roca era Cristo". También en Romanos 9:33. La Roca es Jesús. Y la tormenta del juicio de Dios <strong>sí cayó sobre la Roca</strong>. No por su pecado, sino por el nuestro. En la cruz, Jesús fue azotado por la lluvia de la ira de Dios. Sobre Él crecieron los ríos de nuestro pecado. Sobre Él soplaron los vientos de la muerte. Su casa (su cuerpo) se derrumbó. Murió, fue sepultado. Pero al tercer día, la Roca se levantó. Porque la muerte no pudo retenerlo. No se derrumbó por su debilidad: se entregó voluntariamente. Al resucitar demostró que el juicio había sido pagado.</p>
+          <div class="quote"><div class="quote-text">Todo el que está edificado sobre Cristo puede mirar la tormenta final sin miedo, porque la tormenta ya pasó sobre su Salvador, y Él la venció.</div></div>
+          <p>No se trata de construir sobre la Roca con nuestras propias fuerzas, sino de ser puestos sobre la Roca por gracia. Pero la evidencia de que estamos sobre la Roca es que obedecemos. Una familia que ha encontrado refugio en Cristo no puede seguir viviendo en la desobediencia ni fingiendo. Si usted aún no está sobre la Roca (su confianza está en sus obras, religiosidad o tradición), reconozca que su casa se derrumbará. Pídale que sea su cimiento. Si ya está sobre la Roca pero ha estado construyendo sobre arena (descuidando a su esposa, deshonrando a sus padres, criando sin disciplina), vuelva a la Roca. Él no se ha movido. Confiese, pida perdón, empiece a cavar de nuevo. Nunca es tarde.</p>
+        </div>
+      </section>
+      
+      <section class="card fade-in delay-5">
+        <div class="card-header"><div class="card-number">5</div><h2 class="card-title">Conclusión: La represa de Johnstown — la tormenta viene</h2></div>
+        <div class="card-content">
+          <p>El 31 de mayo de 1889, en Johnstown, Pensilvania, comenzó a llover. No era una lluvia cualquiera: descargó entre 6 y 10 pulgadas en menos de 24 horas. Los diques mostraron debilidad. Los ingenieros enviaron advertencias: "¡La represa va a ceder! ¡Suban a las montañas!" Algunos huyeron a las colinas. Pero muchos no. ¿Por qué? Porque habían vivido junto al río toda su vida. Porque la tormenta había amagado otras veces y nunca pasó nada. Porque tenían sus casas, negocios, pertenencias. Pensaron: "No va a pasar, y si pasa no será tan grave". El 31 de mayo, a las 3:10 p.m., la represa colapsó. 20 millones de toneladas de agua se precipitaron a 40 km/h. Una ola de 18 metros de altura arrasó todo. En 10 minutos la ciudad dejó de existir. 2,209 personas murieron. Familias enteras desaparecieron.</p>
+          <p><strong>Nuestra complacencia puede costarnos demasiado.</strong> No arriesgues lo más valioso: tu familia, tu esposa, tus hijos, una familia que funciona y vive no como el mundo sino como Dios quiere. Usted puede venir a la iglesia, cantar en el coro, diezmar, tener su nombre en la membresía, hasta predicar. Pero la tormenta no aplaude fachadas. La tormenta examina cimientos. Y la tormenta viene. No sé si será este año o dentro de diez. No sé si será una enfermedad, traición, un hijo que se va o el día en que Dios cierre el libro. Pero la tormenta no pide permiso. Cuando llegue, no le preguntará a su fachada. Mirará su cimiento.</p>
+          <div class="quote"><div class="quote-text">Aún hay tiempo de cavar. La Roca no se ha movido. Usted se movió. La Roca se llama Jesucristo. Él ya fue golpeado por la tormenta que usted merecía. La lluvia cayó sobre Él, los ríos crecieron contra Él, los vientos de la muerte lo azotaron, y su casa se derrumbó en la tumba… pero al tercer día, la Roca se levantó.</div></div>
+          <p>Por eso, todo el que está sobre Él, no se cae. Hoy usted decide: seguir puliendo su cristal… o rendirse ante la Roca. No espere a que la represa colapse. Cave hoy. Construya sobre la Roca. Porque las fachadas de cristal no resisten el juicio de Dios. Solo la Roca resiste.</p>
+          <p><strong>Rolando Y. Desdín García.</strong> Oremos.</p>
+        </div>
+      </section>
+    </main>
+    
+    <aside class="sidebar">
+      <div class="sidebar-card fade-in delay-1">
+        <h3 class="sidebar-title">Dos caminos</h3>
+        <ul>
+          <li>Hombre prudente: oye Y hace → Roca</li>
+          <li>Hombre insensato: oye PERO no hace → Arena</li>
+          <li>La misma tormenta para ambos</li>
+          <li>Resultado: ruina completa o casa firme</li>
+          <li>La Roca golpeada por nosotros: Cristo crucificado</li>
+        </ul>
+      </div>
+      <div class="sidebar-card fade-in delay-2">
+        <h3 class="sidebar-title">Conceptos clave</h3>
+        <div class="tags">
+          <div class="tag">Obediencia</div><div class="tag">Roca</div><div class="tag">Arena</div>
+          <div class="tag">Tormenta</div><div class="tag">Juicio</div><div class="tag">Gracia</div>
+          <div class="tag">Sermón del Monte</div><div class="tag">Fe que obra</div><div class="tag">Fundamento</div>
+        </div>
+      </div>
+      <div class="sidebar-card fade-in delay-3">
+        <h3 class="sidebar-title">Aplicaciones directas</h3>
+        <p><strong>Familia:</strong> ¿Su hogar está edificado sobre la obediencia a Cristo? No se conforme con apariencias. Perdone, pida perdón, sométase a la Palabra.</p>
+        <p><strong>Corazón:</strong> La religiosidad externa sin obediencia no resiste. Cave profundo: quite la arena de la justicia propia.</p>
+        <p><strong>Esperanza:</strong> La Roca ya fue golpeada por nuestro juicio en la cruz. Por gracia, podemos estar firmes para siempre.</p>
+      </div>
+      <div class="sidebar-card fade-in delay-4">
+        <h3 class="sidebar-title">Para reflexionar</h3>
+        <p><i class="fas fa-question-circle"></i> ¿De qué está hecha su fachada?</p>
+        <p><i class="fas fa-hard-hat"></i> ¿Ha cavado hasta la Roca o construyó sobre arena fácil?</p>
+        <p><i class="fas fa-water"></i> ¿Está preparado para la tormenta que ya viene?</p>
+        <p><i class="fas fa-church"></i> "No todo el que me dice Señor, Señor..."</p>
+      </div>
+    </aside>
+  </div>
+  
+  <footer class="footer fade-in delay-5">
+    <p>Iglesia Bautista de Sola — Solo Cristo Salva</p>
+    <p>Clase: Fachadas de cristal, cimientos de arena — Mateo 7:24-27</p>
+    <p style="margin-top: 15px; font-size: 14px;">"Cave hoy. Construya sobre la Roca."</p>
+  </footer>
+</div>
+
+<script>
+  function scrollToSection(sectionId) {
+    document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+  }
+  function toggleContent(elementId) {
+    const el = document.getElementById(elementId);
+    if (el.style.display === 'none' || el.style.display === '') el.style.display = 'block';
+    else el.style.display = 'none';
+  }
+  document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.fade-in').forEach(el => { el.style.opacity = ''; });
+  });
+</script>
+</body>
+</html>
